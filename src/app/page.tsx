@@ -540,17 +540,17 @@ export default function Home() {
                   {
                     icon: MapPin,
                     title: '公司地址',
-                    content: '湖南省长沙市岳麓区',
+                    content: '湖南省长沙市雨花区上河国际五江广场第五层',
                   },
                   {
                     icon: Phone,
                     title: '联系电话',
-                    content: '400-888-8888',
+                    content: '13107006666',
                   },
                   {
                     icon: Mail,
                     title: '电子邮箱',
-                    content: 'contact@hnzzgm.com',
+                    content: '13107006666@139.com',
                   },
                 ].map((item) => (
                   <div key={item.title} className="flex items-start space-x-4">
