@@ -13,14 +13,12 @@ import {
   Phone,
   Mail,
   MapPin,
-  Anchor,
   BarChart3,
   ArrowRight,
   ChevronDown,
   Shield,
   Zap,
   Target,
-  Handshake,
 } from 'lucide-react';
 
 export default function Home() {
@@ -257,16 +255,20 @@ export default function Home() {
               <div className="inline-flex items-center px-4 py-2 bg-primary/10 rounded-full mb-6">
                 <span className="text-primary font-medium text-sm">关于我们</span>
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 leading-tight">
-                值得信赖的
-                <br />
-                <span className="text-primary">全球化贸易伙伴</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-2 leading-tight">
+                中证国际
               </h2>
-              <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
-                湖南中证国际贸易有限公司是一家专业从事国际进出口贸易、供应链管理和跨境投资的企业。我们的控股子公司长郡证投资控股合伙企业，为公司的发展提供强有力的资本支持。
+              <p className="text-muted-foreground text-sm mb-6">
+                China Securities International Co., Ltd
+              </p>
+              <p className="text-muted-foreground mb-4 leading-relaxed">
+                湖南中证是一家集数据技术、数字科技、AI智能于一体，专注于中国各类宏观经济数据收集、分类、汇总、应用，并结合世界贸易综合数据，创新于数据价值的深度挖掘，高效的数据处理能力。
+              </p>
+              <p className="text-muted-foreground mb-4 leading-relaxed">
+                通过与长郡证投（海南）战略合作，在资本加持的基础上，运用其核心二级市场分析团队，结合自身技术团队打磨算法，自建AI大模型，对海量数据进行精准分析，为企业及个人投资决策提供有力依据。
               </p>
               <p className="text-muted-foreground mb-8 leading-relaxed">
-                公司拥有一支经验丰富的专业团队，与全球多个国家和地区建立了稳定的贸易关系。我们始终坚持以客户需求为导向，以优质服务为核心，为客户创造更大的价值。
+                湖南中证致力于打造智能化的数据服务平台，以敏锐的市场洞察力，助力各类经济主体把握市场动态，预测行业趋势。在数字经济的浪潮中，不断探索新的应用场景，将数据优势转化为服务于股东、客户的切实经济效益。
               </p>
 
               {/* Feature grid */}
@@ -298,13 +300,13 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <div className="inline-flex items-center px-4 py-2 bg-primary/10 rounded-full mb-6">
-              <span className="text-primary font-medium text-sm">核心业务</span>
+              <span className="text-primary font-medium text-sm">产品与服务</span>
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              专业的全球化贸易服务
+              三大核心业务板块
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              我们提供全方位的国际贸易解决方案，助力企业拓展全球市场
+              以数据技术、数字科技、人工智能为核心支撑，为客户提供专业的数据服务
             </p>
           </div>
 
@@ -312,52 +314,28 @@ export default function Home() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
-                icon: Globe,
-                title: '国际进出口贸易',
-                desc: '涵盖机械设备、电子产品、化工原料、纺织品等多个领域的专业进出口服务',
-                features: ['多品类商品', '全球物流', '清关服务'],
+                icon: BarChart3,
+                title: '宏观经济数据服务',
+                desc: '具备全口径宏观经济数据整合能力，依托自主研发的多源数据采集引擎，覆盖经济核算、财政金融、产业运行、消费贸易等12大维度、6000+细分指标，构建标准化数据分类体系与动态更新机制。通过融合全球贸易数据库（UN Comtrade、WTO Stats等），运用分布式计算与知识图谱技术实现数据价值深度挖掘，为客户提供宏观经济监测预警、政策效果评估等定制化数据服务。',
+                features: ['12大维度数据', '6000+细分指标', '知识图谱技术', '监测预警'],
                 image: '/IMG_6713.PNG',
-                imageAlt: '国际贸易物流',
+                imageAlt: '宏观经济数据服务',
               },
               {
                 icon: TrendingUp,
-                title: '供应链管理',
-                desc: '提供从采购、生产到配送的全链条供应链解决方案，优化您的运营效率',
-                features: ['采购优化', '库存管理', '配送网络'],
+                title: 'AI智能投研服务',
+                desc: '获资方A轮融资，在海南成立长郡证投（海南）合伙企业，与投资人战略协同，打造"资本+技术"双轮驱动的投研体系。引入头部二级市场投研团队的行业框架与逻辑模型，技术团队自主研发量化因子挖掘算法，与行业垂直AI大模型深度合作，实现从宏观数据、行业景气度到上市公司基本面的全链条量化分析。已构建覆盖30+重点行业的AI投研系统。',
+                features: ['A轮融资', '30+行业覆盖', '量化分析', 'AI大模型'],
                 image: '/IMG_6711.PNG',
-                imageAlt: '数据供应链',
+                imageAlt: 'AI智能投研服务',
               },
               {
-                icon: Handshake,
-                title: '跨境投资',
-                desc: '依托长郡证投资控股合伙企业的资本支持，为客户提供跨境投资服务',
-                features: ['项目对接', '资本运作', '风险管控'],
+                icon: Globe,
+                title: '跨境贸易数据服务',
+                desc: '依托海南自贸港的政策优势与跨境数据流动便利，聚焦跨境贸易全链路数据服务。搭建全球经贸政策动态监测系统，实时追踪RCEP、CPTPP等区域贸易协定及各国贸易管制政策变化；开发汇率波动传导模型，量化分析主要货币汇率变动对不同品类进出口企业的盈利影响；构建全球供应链风险评估体系，为外贸企业提供专业解决方案。',
+                features: ['政策监测', '汇率分析', '供应链评估', '风险预警'],
                 image: '/IMG_6715.PNG',
-                imageAlt: '全球投资网络',
-              },
-              {
-                icon: Building2,
-                title: '商务咨询',
-                desc: '专业的国际贸易政策咨询、市场分析和商务谈判支持',
-                features: ['政策解读', '市场分析', '谈判支持'],
-                image: '/IMG_6709.PNG',
-                imageAlt: '商务咨询',
-              },
-              {
-                icon: Anchor,
-                title: '代理服务',
-                desc: '提供进出口代理、退税办理、商检报关等一站式商务代理服务',
-                features: ['进出口代理', '退税办理', '商检报关'],
-                image: '/IMG_6713.PNG',
-                imageAlt: '代理服务',
-              },
-              {
-                icon: BarChart3,
-                title: '定制方案',
-                desc: '根据客户需求量身定制专属的贸易解决方案，满足个性化业务需求',
-                features: ['需求分析', '方案设计', '落地执行'],
-                image: '/IMG_6708.PNG',
-                imageAlt: '定制方案',
+                imageAlt: '跨境贸易数据服务',
               },
             ].map((service) => (
               <div
