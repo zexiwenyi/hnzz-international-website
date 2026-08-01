@@ -13,32 +13,35 @@
 - [x] 企业内容填充
 - [x] 截图素材保存
 
-### 第二阶段：数据库集成  规划中
-**目标**：将静态内容迁移到数据库，实现动态内容管理
+### 第二阶段：飞书多维表格集成 ✅ 已完成
+**目标**：使用飞书多维表格作为数据库，实现动态内容管理
 
-**任务清单**：
-- [ ] 选择数据库方案（Supabase / PostgreSQL）
-- [ ] 设计数据库表结构
-  - `companies` - 公司基本信息
-  - `services` - 产品与服务
-  - `news` - 新闻动态
-  - `contacts` - 联系表单提交
-- [ ] 创建API路由
+**完成任务**：
+- [x] 集成飞书SDK (@larksuiteoapi/node-sdk)
+- [x] 创建飞书客户端配置
+- [x] 创建API路由
   - `/api/services` - 获取服务列表
   - `/api/news` - 获取新闻列表
+  - `/api/company` - 获取公司信息
   - `/api/contact` - 提交联系表单
-- [ ] 前端对接API
-- [ ] 添加管理后台（可选）
+- [x] 创建SWR数据获取hooks
+- [x] 前端对接API
+- [x] 配置文档 (FEISHU_SETUP.md)
 
-### 第三阶段：MCP集成 📋 待规划
+### 第三阶段：MCP集成 ✅ 已完成
 **目标**：集成MCP（Model Context Protocol），实现AI驱动的数据查询和分析
 
-**任务清单**：
-- [ ] 调研MCP协议规范
-- [ ] 设计MCP服务架构
-- [ ] 实现数据查询MCP
-- [ ] 实现数据分析MCP
-- [ ] 前端集成MCP客户端
+**完成任务**：
+- [x] 安装MCP SDK (@modelcontextprotocol/sdk)
+- [x] 创建MCP Server (src/mcp/server.ts)
+- [x] 定义4个MCP工具
+  - `query_services` - 查询产品与服务
+  - `query_news` - 查询新闻动态
+  - `query_company` - 查询公司信息
+  - `get_statistics` - 获取业务统计
+- [x] 创建MCP API路由 (/api/mcp)
+- [x] 创建MCP客户端hooks (src/hooks/useMcp.ts)
+- [x] 集成文档 (MCP_INTEGRATION.md)
 
 ### 第四阶段：高级功能 📋 待规划
 **目标**：完善企业网站功能，提升用户体验
