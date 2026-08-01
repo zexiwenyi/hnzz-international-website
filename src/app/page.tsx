@@ -20,10 +20,23 @@ import {
   Zap,
   Target,
 } from 'lucide-react';
+import { useServices, useNews, useCompany } from '@/hooks/useBitable';
 
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [contactForm, setContactForm] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    message: '',
+  });
+  const [contactStatus, setContactStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+
+  // 从飞书多维表格获取数据
+  const { services, isLoading: servicesLoading } = useServices();
+  const { news, isLoading: newsLoading } = useNews();
+  const { company, isLoading: companyLoading } = useCompany();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,6 +52,36 @@ export default function Home() {
       element.scrollIntoView({ behavior: 'smooth' });
     }
     setMobileMenuOpen(false);
+  };
+
+  const handleContactSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setContactStatus('submitting');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(contactForm),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setContactStatus('success');
+        setContactForm({ name: '', phone: '', email: '', message: '' });
+        setTimeout(() => setContactStatus('idle'), 3000);
+      } else {
+        setContactStatus('error');
+        setTimeout(() => setContactStatus('idle'), 3000);
+      }
+    } catch (error) {
+      console.error('提交失败:', error);
+      setContactStatus('error');
+      setTimeout(() => setContactStatus('idle'), 3000);
+    }
   };
 
   const navItems = [
@@ -311,68 +354,78 @@ export default function Home() {
           </div>
 
           {/* Service Cards with Images */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                icon: BarChart3,
-                title: '宏观经济数据服务',
-                desc: '具备全口径宏观经济数据整合能力，依托自主研发的多源数据采集引擎，覆盖经济核算、财政金融、产业运行、消费贸易等12大维度、6000+细分指标，构建标准化数据分类体系与动态更新机制。通过融合全球贸易数据库（UN Comtrade、WTO Stats等），运用分布式计算与知识图谱技术实现数据价值深度挖掘，为客户提供宏观经济监测预警、政策效果评估等定制化数据服务。',
-                features: ['12大维度数据', '6000+细分指标', '知识图谱技术', '监测预警'],
-                image: '/IMG_6713.PNG',
-                imageAlt: '宏观经济数据服务',
-              },
-              {
-                icon: TrendingUp,
-                title: 'AI智能投研服务',
-                desc: '获资方A轮融资，在海南成立长郡证投（海南）合伙企业，与投资人战略协同，打造"资本+技术"双轮驱动的投研体系。引入头部二级市场投研团队的行业框架与逻辑模型，技术团队自主研发量化因子挖掘算法，与行业垂直AI大模型深度合作，实现从宏观数据、行业景气度到上市公司基本面的全链条量化分析。已构建覆盖30+重点行业的AI投研系统。',
-                features: ['A轮融资', '30+行业覆盖', '量化分析', 'AI大模型'],
-                image: '/IMG_6711.PNG',
-                imageAlt: 'AI智能投研服务',
-              },
-              {
-                icon: Globe,
-                title: '跨境贸易数据服务',
-                desc: '依托海南自贸港的政策优势与跨境数据流动便利，聚焦跨境贸易全链路数据服务。搭建全球经贸政策动态监测系统，实时追踪RCEP、CPTPP等区域贸易协定及各国贸易管制政策变化；开发汇率波动传导模型，量化分析主要货币汇率变动对不同品类进出口企业的盈利影响；构建全球供应链风险评估体系，为外贸企业提供专业解决方案。',
-                features: ['政策监测', '汇率分析', '供应链评估', '风险预警'],
-                image: '/IMG_6715.PNG',
-                imageAlt: '跨境贸易数据服务',
-              },
-            ].map((service) => (
-              <div
-                key={service.title}
-                className="group bg-card border border-border rounded-xl overflow-hidden hover:shadow-xl hover:border-primary/20 transition-all duration-300"
-              >
-                {/* Card Image */}
-                <div className="relative h-48 overflow-hidden">
-                  <Image
-                    src={service.image}
-                    alt={service.imageAlt}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
-                </div>
-                {/* Card Content */}
-                <div className="p-6">
-                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4 -mt-12 relative z-10 border-4 border-card">
-                    <service.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-bold text-foreground mb-3">{service.title}</h3>
-                  <p className="text-muted-foreground mb-4 text-sm leading-relaxed">{service.desc}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {service.features.map((feature) => (
-                      <span
-                        key={feature}
-                        className="px-3 py-1 bg-primary/5 text-primary text-xs rounded-full border border-primary/10"
-                      >
-                        {feature}
-                      </span>
-                    ))}
+          {servicesLoading ? (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="bg-card border border-border rounded-xl overflow-hidden animate-pulse">
+                  <div className="h-48 bg-muted" />
+                  <div className="p-6 space-y-4">
+                    <div className="h-12 w-12 bg-muted rounded-xl" />
+                    <div className="h-6 bg-muted rounded w-3/4" />
+                    <div className="h-4 bg-muted rounded w-full" />
+                    <div className="h-4 bg-muted rounded w-5/6" />
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          ) : services.length > 0 ? (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {services.map((service: any) => {
+                const iconMap: Record<string, any> = {
+                  '宏观经济数据服务': BarChart3,
+                  'AI智能投研服务': TrendingUp,
+                  '跨境贸易数据服务': Globe,
+                };
+                const Icon = iconMap[service.title] || BarChart3;
+                
+                return (
+                  <div
+                    key={service.id}
+                    className="group bg-card border border-border rounded-xl overflow-hidden hover:shadow-xl hover:border-primary/20 transition-all duration-300"
+                  >
+                    {/* Card Image */}
+                    <div className="relative h-48 overflow-hidden">
+                      {service.image ? (
+                        <Image
+                          src={service.image}
+                          alt={service.title}
+                          fill
+                          className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-gradient-to-br from-primary/20 to-primary/5" />
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
+                    </div>
+                    {/* Card Content */}
+                    <div className="p-6">
+                      <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4 -mt-12 relative z-10 border-4 border-card">
+                        <Icon className="w-6 h-6 text-primary" />
+                      </div>
+                      <h3 className="text-xl font-bold text-foreground mb-3">{service.title}</h3>
+                      <p className="text-muted-foreground mb-4 text-sm leading-relaxed">{service.description}</p>
+                      {service.features && service.features.length > 0 && (
+                        <div className="flex flex-wrap gap-2">
+                          {service.features.map((feature: string, index: number) => (
+                            <span
+                              key={index}
+                              className="px-3 py-1 bg-primary/5 text-primary text-xs rounded-full border border-primary/10"
+                            >
+                              {feature}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="text-center py-12 text-muted-foreground">
+              暂无服务数据，请在飞书多维表格中添加服务信息
+            </div>
+          )}
         </div>
       </section>
 
@@ -547,15 +600,18 @@ export default function Home() {
             {/* Right - Contact Form */}
             <div className="bg-card rounded-2xl p-8 shadow-lg border border-border">
               <h3 className="text-2xl font-bold text-foreground mb-6">在线留言</h3>
-              <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+              <form className="space-y-5" onSubmit={handleContactSubmit}>
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-2">
                     您的姓名
                   </label>
                   <input
                     type="text"
+                    value={contactForm.name}
+                    onChange={(e) => setContactForm({...contactForm, name: e.target.value})}
                     className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all bg-background text-foreground"
                     placeholder="请输入您的姓名"
+                    required
                   />
                 </div>
                 <div>
@@ -564,8 +620,11 @@ export default function Home() {
                   </label>
                   <input
                     type="tel"
+                    value={contactForm.phone}
+                    onChange={(e) => setContactForm({...contactForm, phone: e.target.value})}
                     className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all bg-background text-foreground"
                     placeholder="请输入您的电话"
+                    required
                   />
                 </div>
                 <div>
@@ -574,8 +633,11 @@ export default function Home() {
                   </label>
                   <input
                     type="email"
+                    value={contactForm.email}
+                    onChange={(e) => setContactForm({...contactForm, email: e.target.value})}
                     className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all bg-background text-foreground"
                     placeholder="请输入您的邮箱"
+                    required
                   />
                 </div>
                 <div>
@@ -584,16 +646,32 @@ export default function Home() {
                   </label>
                   <textarea
                     rows={4}
+                    value={contactForm.message}
+                    onChange={(e) => setContactForm({...contactForm, message: e.target.value})}
                     className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none bg-background text-foreground"
                     placeholder="请输入您的留言内容..."
+                    required
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-4 bg-primary text-primary-foreground font-semibold rounded-lg hover:bg-primary/90 transition-all shadow-md"
+                  disabled={contactStatus === 'submitting'}
+                  className="w-full py-4 bg-primary text-primary-foreground font-semibold rounded-lg hover:bg-primary/90 transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  提交留言
+                  {contactStatus === 'submitting' ? '提交中...' : '提交留言'}
                 </button>
+                {contactStatus === 'success' && (
+                  <div className="p-4 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm">
+                    提交成功，我们将尽快与您联系！
+                  </div>
+                )}
+                {contactStatus === 'error' && (
+                  <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+                    提交失败，请稍后重试
+                  </div>
+                )}
+              </form>
+            </div>
               </form>
             </div>
           </div>
