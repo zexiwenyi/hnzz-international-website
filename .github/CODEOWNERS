@@ -1,0 +1,26 @@
+# 代码审查负责人配置
+# 详细说明：https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# 默认审查人（所有文件变更都需要审查）
+* @zexiwenyi
+
+# 核心代码审查
+/src/app/ @zexiwenyi
+/src/lib/ @zexiwenyi
+/src/hooks/ @zexiwenyi
+/src/mcp/ @zexiwenyi
+
+# 配置文件审查
+/.github/ @zexiwenyi
+/package.json @zexiwenyi
+/tsconfig.json @zexiwenyi
+/next.config.ts @zexiwenyi
+
+# 文档审查
+/*.md @zexiwenyi
+
+# API路由审查
+/src/app/api/ @zexiwenyi
+
+# 组件库审查
+/src/components/ @zexiwenyi
